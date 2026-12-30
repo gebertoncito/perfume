@@ -1,0 +1,348 @@
+/* Capa 4 · componentes: piezas reutilizables (botones, fichas, pirámide, diálogo). */
+@layer components {
+  .small {
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+
+  .photo { display: block; position: relative; margin: 0; }
+  .photo img { outline: var(--rule-hair) solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: var(--space-sm) var(--space-xl);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-md);
+    line-height: 1;
+    letter-spacing: 0;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+  .btn:disabled,
+  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+
+  .btn--secondary {
+    min-height: 3rem;
+    padding: var(--space-xs) 0;
+    background: none;
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: var(--text-md);
+    line-height: 1.2;
+    text-decoration: underline;
+    text-decoration-color: var(--color-ink);
+    text-decoration-thickness: var(--rule-bar);
+    text-underline-offset: 0.35em;
+  }
+  .btn--secondary:hover { background: none; color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+  .fill {
+    display: inline-block;
+    padding: var(--space-2xs) var(--space-xs);
+    border: var(--rule-hair) dashed var(--color-muted);
+    background: color-mix(in oklab, var(--color-paper-2) 60%, transparent);
+    color: var(--color-ink-2);
+    font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+
+  .skip-link {
+    position: absolute;
+    left: var(--space-md);
+    top: var(--space-md);
+    z-index: var(--z-toast);
+    padding: var(--space-sm) var(--space-md);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    border: var(--rule-bar) solid var(--color-ink);
+    text-decoration: none;
+    transform: translateY(-300%);
+  }
+  .skip-link:focus { transform: none; }
+
+  /* Ficha de colonia: placa enmarcada con sello de número y etiqueta de precio */
+  .scent {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    border: var(--rule-bar) solid var(--color-ink);
+    box-shadow: var(--shadow-frame);
+    text-decoration: none;
+    transition: transform var(--dur-short) var(--ease-out);
+  }
+  .scent:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; transform: translate(-4px, -4px); box-shadow: var(--shadow-lift); }
+  .scent:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: var(--shadow-lift);
+    transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+  }
+  .scent-frame {
+    aspect-ratio: 3 / 2;
+    background: var(--color-paper-2);
+    border: 0;
+    border-bottom: var(--rule-bar) solid var(--color-ink);
+  }
+  .scent-frame img { object-fit: contain; filter: none; }
+  .scent-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-lg) var(--space-lg) 0;
+  }
+  .scent-num {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-gold);
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-sm);
+    line-height: 1;
+    letter-spacing: 0;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .scent:hover .scent-num,
+  .scent:focus-visible .scent-num { background: var(--color-accent); color: var(--color-accent-ink); }
+  .scent-name {
+    flex: 1 1 100%;
+    font-size: var(--text-title);
+    line-height: 1.15;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: var(--rule-bar);
+    text-underline-offset: 0.18em;
+    transition: color var(--dur-short) var(--ease-out), text-decoration-color var(--dur-short) var(--ease-out);
+  }
+  .scent-price { margin: 0 0 0 auto; }
+  .price-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-2xs) var(--space-sm);
+    border: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-md);
+    line-height: 1.1;
+    letter-spacing: 0;
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+
+  /* Pirámide olfativa: tres capas sobre reglas finas */
+
+  .pyramid { margin: 0; border-top: var(--rule-bar) solid var(--color-ink); }
+  .pyramid div {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    column-gap: var(--space-sm);
+    align-items: baseline;
+    padding-block: var(--space-xs);
+    border-bottom: var(--rule-hair) solid var(--color-rule);
+  }
+  .scent .pyramid { margin: var(--space-md) var(--space-lg) var(--space-lg); }
+  .scent .pyramid div { padding-block: var(--space-sm); }
+  .scent .pyramid dt { color: var(--color-ink); }
+  .pyramid dt {
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  .pyramid dd { margin: 0; min-width: 0; color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.45; }
+  .pyramid--dialog dt { color: var(--color-ink); }
+  .pyramid--dialog dd { color: var(--color-ink); font-size: var(--text-md); }
+
+  /* Datos de contacto */
+
+  .contact-facts div {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: var(--space-md);
+    row-gap: var(--space-2xs);
+    align-items: baseline;
+    padding-block: var(--space-sm);
+    border-top: var(--rule-hair) solid var(--color-rule);
+  }
+  .contact-facts div:last-child { border-bottom: var(--rule-hair) solid var(--color-rule); }
+  .contact-facts dt {
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  .contact-facts dd { margin: 0; min-width: 0; color: var(--color-ink); overflow-wrap: anywhere; }
+  .contact-facts dd a { color: var(--color-ink); text-decoration-color: var(--color-muted); }
+  .contact-facts dd a:hover { text-decoration-color: var(--color-accent); }
+
+  /* Créditos y colofón */
+
+  .credits {
+    margin-top: var(--space-2xl);
+    padding-top: var(--space-lg);
+    border-top: var(--rule-hair) solid var(--color-muted);
+    max-width: 118ch;
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+    line-height: 1.7;
+  }
+  .credits a { color: var(--color-ink); text-decoration-color: var(--color-muted); }
+  .credits a:hover { text-decoration-color: var(--color-accent); }
+
+  .colophon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-xs) var(--space-lg);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-md);
+    border-top: var(--rule-hair) solid var(--color-rule);
+    color: var(--color-ink-2);
+    font-size: var(--text-xs);
+  }
+
+  /* Ficha de colonia: diálogo nativo */
+
+  .scent-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(64rem, calc(100% - 2rem));
+    max-width: none;
+    max-height: min(92svh, 48rem);
+    padding: 0;
+    border: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-card);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-card);
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity calc(var(--dur-long) * 0.65) var(--ease-in),
+      transform calc(var(--dur-long) * 0.65) var(--ease-in),
+      overlay calc(var(--dur-long) * 0.65) allow-discrete,
+      display calc(var(--dur-long) * 0.65) allow-discrete;
+  }
+  .scent-dialog[open] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-long) var(--ease-out),
+      transform var(--dur-long) var(--ease-out),
+      overlay var(--dur-long) allow-discrete,
+      display var(--dur-long) allow-discrete;
+  }
+  @starting-style {
+    .scent-dialog[open] { opacity: 0; transform: scale(0.96); }
+  }
+  .scent-dialog::backdrop {
+    background: color-mix(in oklab, var(--color-ink) 58%, transparent);
+    opacity: 0;
+    transition:
+      opacity calc(var(--dur-long) * 0.65) var(--ease-in),
+      overlay calc(var(--dur-long) * 0.65) allow-discrete,
+      display calc(var(--dur-long) * 0.65) allow-discrete;
+  }
+  .scent-dialog[open]::backdrop {
+    opacity: 1;
+    transition:
+      opacity var(--dur-long) var(--ease-out),
+      overlay var(--dur-long) allow-discrete,
+      display var(--dur-long) allow-discrete;
+  }
+  @starting-style {
+    .scent-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  .dialog-scroll { max-height: min(92svh, 48rem); overflow-y: auto; overscroll-behavior: contain; }
+  .dialog-photo { height: 100%; min-height: 26rem; background: var(--color-paper-3); }
+  .dialog-photo img { object-fit: contain; filter: none; }
+  .dialog-copy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+    min-width: 0;
+    padding: var(--space-2xl) var(--space-xl) var(--space-xl);
+  }
+  .dialog-meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); }
+  .dialog-profile {
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-muted);
+  }
+  .scent-dialog h2 { max-width: 14ch; font-size: var(--text-section); }
+  .dialog-line { max-width: 34ch; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.45; }
+  .dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+  .dialog-actions .small { max-width: 22ch; }
+  .dialog-close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-md);
+    border: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+  }
+  .dialog-close:hover { background: var(--color-ink); color: var(--color-paper); }
+
+  @media (max-width: 60rem) {
+    .dialog-photo { height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+    .dialog-copy { padding: var(--space-3xl) var(--space-lg) var(--space-lg); }
+  }
+
+  @media (max-width: 40rem) {
+    .contact-facts div { grid-template-columns: minmax(0, 1fr); }
+    .colophon { flex-direction: column; }
+  }
+
+  @media (max-width: 40rem) {
+    .scent:focus-visible { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--color-accent); }
+    .scent:hover { transform: translate(-3px, -3px); box-shadow: 10px 10px 0 var(--color-accent); }
+    .scent-head { padding: var(--space-md) var(--space-md) 0; }
+    .scent .pyramid { margin: var(--space-sm) var(--space-md) var(--space-md); }
+  }
+}

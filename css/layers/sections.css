@@ -1,0 +1,287 @@
+/* Capa 5 · secciones: cabecera, portada, catálogo, contacto y pie. */
+@layer sections {
+  /* Cabecera: barra dorada con sello, wordmark grande y accesos en píldora */
+  .site-header { background: var(--color-gold); color: var(--color-ink); }
+  .site-header :focus-visible { outline-color: var(--color-ink); }
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wordmark-mark {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+    color: var(--color-gold);
+    font-family: var(--font-body);
+    font-size: var(--text-md);
+    line-height: 1;
+    transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+  }
+  .wordmark:hover .wordmark-mark { background: var(--color-accent); color: var(--color-accent-ink); }
+  .nav-list { display: flex; align-items: center; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-lg);
+    border: var(--rule-bar) solid var(--color-ink);
+    border-radius: var(--radius-pill);
+    background: var(--color-ink);
+    color: var(--color-paper-2);
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-md);
+    line-height: 1;
+    letter-spacing: 0;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+  }
+  .nav-link:hover { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+  /* Portada: escenario de tinta con aura dorada y frasco enmarcado */
+  .hero {
+    position: relative;
+    overflow: clip;
+    background: var(--color-ink);
+    color: var(--color-paper-2);
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: -6%;
+    right: -8%;
+    width: 66%;
+    height: 112%;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 56%, transparent) 0%, color-mix(in oklab, var(--color-gold) 20%, transparent) 46%, transparent 100%);
+    pointer-events: none;
+    animation: aura-breathe 9s var(--ease-in-out) infinite alternate;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    right: 2%;
+    width: min(46rem, 92vw);
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 58px, color-mix(in oklab, var(--color-gold) 24%, transparent) 58px 59px);
+    -webkit-mask-image: radial-gradient(circle, transparent 0 100px, var(--color-ink) 210px, transparent 72%);
+    mask-image: radial-gradient(circle, transparent 0 100px, var(--color-ink) 210px, transparent 72%);
+    pointer-events: none;
+  }
+  @keyframes aura-breathe {
+    from { opacity: 0.8; transform: scale(1); }
+    to { opacity: 1; transform: scale(1.07); }
+  }
+  .hero :focus-visible { outline-color: var(--color-gold-2); }
+  .hero h1 { max-width: 16ch; font-size: var(--text-hero); line-height: 0.98; color: var(--color-gold); }
+  .hero-copy .lead { margin-top: var(--space-lg); color: var(--color-paper); max-width: 34ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-xl); }
+  .hero .btn:not(.btn--secondary) { box-shadow: 0 0 0 var(--rule-hair) var(--color-gold); }
+  .hero .btn:not(.btn--secondary):hover { background: var(--color-gold); color: var(--color-ink); }
+  .hero .btn--secondary { color: var(--color-paper-2); text-decoration-color: var(--color-gold); }
+  .hero .btn--secondary:hover { background: none; color: var(--color-gold-2); text-decoration-color: var(--color-gold-2); }
+
+  .hero-frame {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    max-height: calc(100svh - 4.5rem - 7rem);
+    background: var(--color-ink-2);
+    color: var(--color-paper-2);
+    border: var(--rule-bar) solid var(--color-gold);
+    box-shadow: 14px 14px 0 color-mix(in oklab, var(--color-gold) 40%, transparent);
+  }
+  .hero-frame img { object-position: center; filter: none; }
+  .hero-tag {
+    position: absolute;
+    left: calc(-1 * var(--space-xl));
+    bottom: var(--space-xl);
+    z-index: 2;
+    display: grid;
+    gap: var(--space-xs);
+    justify-items: start;
+    margin: 0;
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+    border: var(--rule-bar) solid var(--color-ink);
+    outline: var(--rule-hair) solid var(--color-gold);
+    outline-offset: -7px;
+    box-shadow: 10px 10px 0 var(--color-gold);
+  }
+  .hero-tag-name {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-lg);
+    line-height: 1.1;
+    letter-spacing: var(--tracking-display);
+  }
+
+  /* Catálogo: galería sobre un resplandor dorado con anillos de eco */
+  .collection {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--section-gap) var(--section-gap-s);
+    background:
+      radial-gradient(56rem 30rem at 50% 2%, color-mix(in oklab, var(--color-gold-2) 62%, transparent) 0%, transparent 72%),
+      linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper-2) 42%, var(--color-paper-2) 78%, var(--color-paper) 100%);
+  }
+  .collection::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: -8rem;
+    bottom: -10rem;
+    width: 28rem;
+    height: 28rem;
+    border-radius: 50%;
+    background: repeating-radial-gradient(circle, transparent 0 32px, color-mix(in oklab, var(--color-gold) 38%, transparent) 32px 33px);
+    -webkit-mask-image: radial-gradient(circle, var(--color-ink) 0 52%, transparent 72%);
+    mask-image: radial-gradient(circle, var(--color-ink) 0 52%, transparent 72%);
+    pointer-events: none;
+  }
+  .collection > .container { position: relative; z-index: var(--z-base); }
+  .collection .section-head h2 { position: relative; padding-bottom: var(--space-md); }
+  .collection .section-head h2::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 7rem;
+    height: 6px;
+    background: linear-gradient(90deg, var(--color-gold) 0 68%, var(--color-ink) 68% 100%);
+  }
+  .scent:hover .scent-name,
+  .scent:focus-visible .scent-name { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+  /* Cómo comprar: cinta dorada con tres pasos */
+  .steps-band { background: var(--color-gold); color: var(--color-ink); padding-block: var(--space-xl); }
+  .steps-band-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--gap-columns);
+    row-gap: var(--space-md);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .steps-band-list li { display: flex; align-items: baseline; gap: var(--space-md); min-width: 0; }
+  .steps-band-num {
+    font-family: var(--font-outlier);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    line-height: 1.45;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+  .steps-band-list p {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: var(--text-lg);
+    line-height: 1.25;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+  }
+
+  /* Contacto: panel de tinta con filo dorado, eco de la portada */
+  .contact { padding-block: var(--section-gap) var(--section-gap-s); }
+  .contact-panel {
+    position: relative;
+    overflow: hidden;
+    padding: var(--space-3xl) var(--space-2xl);
+    background: var(--color-ink);
+    color: var(--color-paper-2);
+    border-top: var(--rule-bar) solid var(--color-gold);
+    box-shadow: 14px 14px 0 var(--color-gold-2);
+  }
+  .contact-panel::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    right: -12%;
+    bottom: -70%;
+    width: 38rem;
+    height: 38rem;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-gold) 32%, transparent) 0%, transparent 100%);
+    pointer-events: none;
+  }
+  .contact-panel :focus-visible { outline-color: var(--color-gold-2); }
+  .contact h2 { color: var(--color-paper-2); }
+  .contact-info .lead { color: var(--color-paper); max-width: 34ch; }
+  .contact .btn { box-shadow: 0 0 0 var(--rule-hair) var(--color-gold); }
+  .contact .btn:hover { background: var(--color-gold); color: var(--color-ink); }
+  .contact .small { color: var(--color-gold-2); }
+  .contact .fill {
+    background: var(--color-ink-2);
+    color: var(--color-paper-2);
+    border-color: var(--color-gold);
+  }
+  .contact-facts div { border-color: color-mix(in oklab, var(--color-paper) 24%, transparent); }
+  .contact-facts dt { color: var(--color-gold-2); }
+  .contact-facts dd { color: var(--color-paper-2); }
+  .contact-facts dd a { color: var(--color-paper-2); text-decoration-color: var(--color-gold); }
+  .contact-facts dd a:hover { text-decoration-color: var(--color-gold-2); }
+
+  /* Pie */
+  .site-footer { background: var(--color-paper-3); padding-block: var(--space-3xl) var(--space-xl); }
+  .footer-wordmark {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--color-ink);
+  }
+  .footer-line { margin-top: var(--space-sm); max-width: 34ch; color: var(--color-ink-2); }
+  .footer-label { margin-bottom: var(--space-xs); color: var(--color-ink-2); }
+  .footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    max-width: 100%;
+    color: var(--color-ink);
+    font-size: var(--text-md);
+    text-decoration-color: var(--color-muted);
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+  }
+  .footer-col a:hover { color: var(--color-accent); text-decoration-color: var(--color-accent); }
+
+  @media (max-width: 60rem) {
+    .hero-frame { aspect-ratio: 3 / 2; max-height: none; }
+    .hero-tag { left: var(--space-md); bottom: var(--space-md); padding: var(--space-sm) var(--space-md); }
+    .contact-panel { padding: var(--space-2xl) var(--space-xl); }
+  }
+
+  @media (max-width: 40rem) {
+    .wordmark { gap: var(--space-xs); font-size: var(--text-lg); }
+    .wordmark-mark { width: 1.75rem; height: 1.75rem; font-size: var(--text-sm); }
+    .nav-link { min-height: 2.5rem; padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); }
+    .steps-band-list { grid-template-columns: minmax(0, 1fr); }
+    .contact-panel { padding: var(--space-xl) var(--space-lg); box-shadow: 8px 8px 0 var(--color-gold-2); }
+  }
+
+  @media (max-width: 24rem) {
+    .wordmark { gap: var(--space-2xs); font-size: 1.0625rem; }
+    .wordmark-mark { width: 1.5rem; height: 1.5rem; font-size: var(--text-xs); }
+    .nav-list { gap: var(--space-2xs); }
+    .nav-link { padding: var(--space-2xs) var(--space-xs); font-size: var(--text-xs); }
+  }
+}

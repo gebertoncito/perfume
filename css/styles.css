@@ -1,0 +1,13 @@
+/* Hallmark · shape: Catálogo de colonias con pirámide olfativa en tres capas (swap del draw Conversational FAQ) · genre: editorial · theme: Solstice (deal 2/3, seed prototipo-pagina-web-para-74b0·e03745b5·2026-12-29·r0) · job: buy · draw: e26303
+ * hero: Ledge (escenario de tinta con aura dorada) · nav: edge-aligned (barra dorada con sello y accesos en píldora) · footer: index columns · imagery: photographs (imágenes de producto del cliente) + warm CSS field · signature: la pirámide olfativa en tres capas (Salida, Corazón, Fondo) bajo cada colonia · solstice: long-light
+ * axes: light/high-contrast-serif/warm · posture: restrained · contrast: pass · fold: pass · v2.8.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R3 V4 · weakest: el correo y los precios (convertidos a colones) siguen como marcadores de ejemplo; el cliente debe confirmarlos. */
+
+/* Orden de capas: tokens → base → estructura → componentes → secciones */
+@layer tokens, base, layout, components, sections;
+
+@import url("./tokens.css") layer(tokens);
+@import url("./base.css") layer(base);
+@import url("./layers/layout.css") layer(layout);
+@import url("./layers/components.css") layer(components);
+@import url("./layers/sections.css") layer(sections);
